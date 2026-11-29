@@ -1,0 +1,21 @@
+{
+  "name": "जन निर्माण पार्टी (Jan Nirman Party) - उत्तराखंड",
+  "short_name": "जन निर्माण पार्टी",
+  "description": "आधिकारिक डिजिटल पोर्टल - जन निर्माण पार्टी (Jan Nirman Party), उत्तराखंड।",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0033A0",
+  "icons": [
+    {
+      "src": "/images/umesh-kumar.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "/images/umesh-kumar.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

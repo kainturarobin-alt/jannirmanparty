@@ -1,0 +1,11 @@
+# Robots.txt for Jan Nirman Party (जन निर्माण पार्टी) Official Portal
+# https://jannirmanparty.com
+
+User-agent: *
+Allow: /
+
+# Crawl delay
+Crawl-delay: 1
+
+# Sitemaps
+Sitemap: https://jannirmanparty.com/sitemap.xml
