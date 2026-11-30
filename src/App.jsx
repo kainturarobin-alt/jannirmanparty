@@ -5,6 +5,7 @@ import LoginModal from './components/LoginModal';
 import InaugurationScreen from './components/InaugurationScreen';
 import confetti from 'canvas-confetti';
 import { Sparkles, Lock, Unlock, Eye, Award } from 'lucide-react';
+import { fetchGlobalInaugurationState, updateGlobalInaugurationState } from './utils/inaugurationSync';
 
 // Pages
 import HomeView from './pages/HomeView';
@@ -27,20 +28,34 @@ export default function App() {
   const [loginRole, setLoginRole] = useState('karyakarta');
   const [quickJoinData, setQuickJoinData] = useState(null);
 
-  // Inauguration and VIP Preview States (v2 key resets previous test unlock)
+  // Inauguration and VIP Preview States (with Global Cloud Synchronization)
   const [isInaugurated, setIsInaugurated] = useState(() => {
-    return localStorage.getItem('jnp_is_inaugurated_v2') === 'true';
+    return localStorage.getItem('jnp_is_inaugurated_global') === 'true';
   });
 
   const [isVipUnlocked, setIsVipUnlocked] = useState(() => {
     return sessionStorage.getItem('jnp_vip_unlocked_v2') === 'true';
   });
 
+  // Sync state globally with cloud on mount
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get('lock') === 'true' || params.get('curtain') === 'true') {
       handleLockAgain();
+      return;
     }
+    if (params.get('live') === 'true' || params.get('unlock') === 'true') {
+      handlePermanentInaugurate();
+      return;
+    }
+
+    // Check global cloud state so all users across the world sync simultaneously
+    fetchGlobalInaugurationState().then((isLive) => {
+      if (typeof isLive === 'boolean') {
+        setIsInaugurated(isLive);
+        localStorage.setItem('jnp_is_inaugurated_global', isLive ? 'true' : 'false');
+      }
+    });
   }, []);
 
   const handleUnlockVIP = () => {
@@ -48,7 +63,7 @@ export default function App() {
     sessionStorage.setItem('jnp_vip_unlocked_v2', 'true');
   };
 
-  const handlePermanentInaugurate = () => {
+  const handlePermanentInaugurate = async () => {
     try {
       confetti({
         particleCount: 150,
@@ -58,17 +73,26 @@ export default function App() {
     } catch (e) {}
 
     setIsInaugurated(true);
-    localStorage.setItem('jnp_is_inaugurated_v2', 'true');
-    alert('🎉 बधाई! जन निर्माण पार्टी के आधिकारिक डिजिटल पोर्टल का माननीय विधायक उमेश कुमार जी द्वारा सफल भव्य लोकार्पण हो चुका है! अब यह संपूर्ण जनता के लिए लाइव है।');
+    localStorage.setItem('jnp_is_inaugurated_global', 'true');
+    
+    // Broadcast to cloud so EVERY user on ANY device sees the live website
+    updateGlobalInaugurationState(true);
+
+    alert('🎉 बधाई! जन निर्माण पार्टी के आधिकारिक डिजिटल पोर्टल का माननीय विधायक उमेश कुमार जी द्वारा सफल भव्य लोकार्पण हो चुका है!\n\nअब यह संपूर्ण विश्व और सभी नागरिकों के लिए लाइव हो चुका है।');
   };
 
-  const handleLockAgain = () => {
+  const handleLockAgain = async () => {
     setIsInaugurated(false);
     setIsVipUnlocked(false);
+    localStorage.setItem('jnp_is_inaugurated_global', 'false');
     localStorage.removeItem('jnp_is_inaugurated');
     localStorage.removeItem('jnp_is_inaugurated_v2');
     sessionStorage.removeItem('jnp_vip_unlocked');
     sessionStorage.removeItem('jnp_vip_unlocked_v2');
+
+    // Broadcast lock to cloud so all devices see the curtain screen
+    await updateGlobalInaugurationState(false);
+    alert('🔒 लोकार्पण पर्दा पुनः सक्रिय कर दिया गया है। अब सभी डिवाइस पर पर्दा दिखेगा।');
   };
 
   const openDonationModal = () => {
