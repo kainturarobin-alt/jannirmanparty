@@ -288,13 +288,14 @@ export default function CampaignToolkitView({ lang }) {
 
                 <div className="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
                   <span className="text-[10px] text-gray-400 font-semibold">{item.format} • {item.size}</span>
-                  <button
-                    onClick={() => alert(`Downloading ${item.title[lang]}...`)}
-                    className="p-2 rounded-lg bg-gray-100 hover:bg-[#0033A0] hover:text-white transition"
+                  <a
+                    href={item.downloadUrl || '#'}
+                    download
+                    className="p-2 rounded-lg bg-gray-100 hover:bg-[#0033A0] hover:text-white transition flex items-center justify-center text-gray-700"
                     title="Download Asset"
                   >
                     <Download className="w-4 h-4" />
-                  </button>
+                  </a>
                 </div>
               </div>
             ))}

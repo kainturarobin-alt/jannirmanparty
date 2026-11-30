@@ -101,6 +101,29 @@ export default function AboutPartyView({ lang }) {
                     : 'Our unshakeable creed is that true nation-building starts not in air-conditioned offices but in village footpaths. Mountain youth and mountain waters must serve the mountains.'}"
                 </div>
 
+                {/* Landscape Spotlight: हमारा पहाड़, हमारा विकास */}
+                <div className="relative rounded-2xl overflow-hidden shadow-lg border border-gray-200 my-6 group">
+                  <img 
+                    src="/images/hamara-pahad-hamara-vikas.webp" 
+                    alt="हमारा पहाड़, हमारा विकास - टिहरी गढ़वाल, उत्तराखंड" 
+                    className="w-full h-64 sm:h-80 object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/30 to-transparent"></div>
+                  <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 text-white space-y-1">
+                    <span className="bg-[#FF671F] text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow">
+                      {lang === 'hi' ? 'हमारा पहाड़, हमारा विकास' : 'Our Mountains, Our Progress'}
+                    </span>
+                    <h3 className="text-lg sm:text-2xl font-black font-devanagari">
+                      {lang === 'hi' ? 'पहाड़ की जवानी और पहाड़ का पानी, पहाड़ के काम आए' : 'Mountain Youth & Waters Must Serve the Hills'}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-gray-200">
+                      {lang === 'hi' 
+                        ? 'टिहरी गढ़वाल से लेकर समस्त 13 जनपदों के जल, जंगल, जमीन व स्वाभिमान की रक्षा का संकल्प' 
+                        : 'Protecting Devbhoomi Uttarakhand’s ecological heritage, waters, and youth employment.'}
+                    </p>
+                  </div>
+                </div>
+
                 <p>
                   {lang === 'hi'
                     ? 'पार्टी की राष्ट्रीय अध्यक्षा श्रीमती सोनिया शर्मा और खानपुर के पूर्व निर्दलीय विधायक श्री उमेश कुमार के नेतृत्व में इस दल ने उत्तराखंड के जनमानस में यह विश्वास जगाया कि राजनीति केवल सत्ता का खेल नहीं, बल्कि जनसेवा का पवित्र माध्यम है। खानपुर विधानसभा में किए गए ऐतिहासिक विकास कार्य—बाढ़ राहत, मुफ्त स्वास्थ्य शिविर, कन्या विवाह सहायता, गांव-गांव पक्की सड़कें और किसानों के हक की लड़ाई—पार्टी की कार्यशैली का जीवंत प्रमाण हैं।'

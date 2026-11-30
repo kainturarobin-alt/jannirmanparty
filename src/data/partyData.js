@@ -693,6 +693,15 @@ export const sampleGrievances = [
 
 export const campaignToolkitItems = [
   {
+    id: "wallpaper-pahad",
+    title: { hi: "हमारा पहाड़, हमारा विकास (HD लैंडस्केप)", en: "Our Mountains, Our Progress (HD Wallpaper)" },
+    category: "Wallpaper",
+    desc: { hi: "टिहरी झील एवं देवभूमि के पर्वतों का आधिकारिक वॉलपेपर", en: "Official Tehri Lake and Himalayan landscape wallpaper" },
+    format: "WEBP / HD",
+    size: "1.8 MB",
+    downloadUrl: "/images/hamara-pahad-hamara-vikas.webp"
+  },
+  {
     id: "poster-1",
     title: { hi: "आधिकारिक त्रिरंगा पोस्टर (HD)", en: "Official Tricolor Poster (HD)" },
     category: "Poster",

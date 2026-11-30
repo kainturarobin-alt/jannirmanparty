@@ -50,8 +50,8 @@ export default function HeroSlider({
       btn2Action: () => setActiveTab('work'),
       btn2Icon: CheckCircle2,
       themeColor: '#FF671F',
-      bgGradient: 'from-amber-950 via-slate-900 to-[#FF671F]',
-      image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&q=80&w=1600'
+      bgGradient: 'from-slate-950/90 via-slate-900/60 to-amber-950/40',
+      image: '/images/hamara-pahad-hamara-vikas.webp'
     },
     {
       id: 3,
@@ -88,9 +88,9 @@ export default function HeroSlider({
         <img 
           src={slide.image} 
           alt="Jan Nirman Party Uttarakhand" 
-          className="w-full h-full object-cover object-center filter brightness-40 transition-all duration-1000 scale-105"
+          className="w-full h-full object-cover object-center filter brightness-65 transition-all duration-1000 scale-105"
         />
-        <div className={`absolute inset-0 bg-gradient-to-r ${slide.bgGradient} opacity-85 mix-blend-multiply`}></div>
+        <div className={`absolute inset-0 bg-gradient-to-r ${slide.bgGradient} opacity-75 mix-blend-multiply`}></div>
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30"></div>
       </div>
 
