@@ -14,6 +14,7 @@ import {
   ShieldCheck,
   Award,
   Mail,
+  MailOpen,
   MessageCircle,
   Code,
   UserCheck
@@ -27,6 +28,7 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState(false);
   const [showPinModal, setShowPinModal] = useState(false);
+  const [isLetterOpen, setIsLetterOpen] = useState(false);
   
   // Countdown timer to Dec 15, 2026
   const [timeLeft, setTimeLeft] = useState({
@@ -194,6 +196,69 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
           </div>
         </div>
 
+        {/* Special Sealed Envelope to Leadership */}
+        <div className="max-w-xl w-full">
+          <div 
+            onClick={() => setIsLetterOpen(true)}
+            className="group relative cursor-pointer bg-gradient-to-br from-[#1a1429] via-[#0d1527] to-[#1e172e] hover:from-[#261b3d] hover:to-[#281e3e] border-2 border-amber-400/80 hover:border-amber-300 rounded-2xl p-5 sm:p-6 shadow-[0_10px_35px_rgba(245,158,11,0.18)] transition-all duration-300 transform hover:-translate-y-1 overflow-hidden text-left"
+          >
+            {/* Top Envelope Flap Stripe */}
+            <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-amber-400 via-[#FF671F] to-amber-300"></div>
+
+            <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4">
+              {/* Wax Seal Emblem */}
+              <div className="relative shrink-0">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-red-800 via-red-950 to-amber-950 border-2 border-amber-400/90 shadow-xl flex flex-col items-center justify-center text-center p-1 group-hover:scale-105 transition-transform">
+                  <MailOpen className="w-6 h-6 text-amber-300 animate-pulse" />
+                  <span className="text-[9px] font-black tracking-wider text-amber-200 uppercase mt-0.5">गोपनीय</span>
+                </div>
+                <span className="absolute -bottom-1 -right-1 flex h-3.5 w-3.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-amber-500"></span>
+                </span>
+              </div>
+
+              {/* Envelope Letter Details */}
+              <div className="flex-1 text-center sm:text-left space-y-2">
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                  <span className="bg-amber-400/20 text-amber-300 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-amber-400/40 uppercase tracking-wider">
+                    सीलबंद पत्र (Sealed Letter to Leadership)
+                  </span>
+                  <span className="text-[10px] text-blue-200">
+                    देहरादून • 30 नवंबर 2026
+                  </span>
+                </div>
+
+                <div className="space-y-1">
+                  <h3 className="text-base sm:text-lg font-black text-white font-devanagari group-hover:text-amber-200 transition">
+                    सेवा में: माननीय राष्ट्रीय अध्यक्षा जी एवं मुख्य संरक्षक (विधायक जी)
+                  </h3>
+                  <p className="text-xs text-amber-300/90 font-medium">
+                    विषय: पार्टी के आधिकारिक वेब डोमेन (.org vs .com) एवं रणनीतिक सुरक्षा के संदर्भ में
+                  </p>
+                  <p className="text-[11px] text-blue-200/90">
+                    प्रेषक: <strong>रोबिन सिंह कैंतूरा</strong> (वेब डेवलपर एवं तकनीकी सलाहकार)
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Click to open button bar */}
+            <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
+              <span className="text-[11px] text-gray-300 hidden sm:inline">
+                ✉️ सीलबंद लिफाफा खोलकर विस्तृत पत्र पढ़ने हेतु क्लिक करें
+              </span>
+              <button
+                type="button"
+                className="w-full sm:w-auto ml-auto bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 px-5 py-2 rounded-xl font-bold text-xs shadow-lg flex items-center justify-center space-x-2 transition transform group-hover:scale-105"
+              >
+                <MailOpen className="w-4 h-4" />
+                <span>पत्र खोलें (Open Letter)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
         {/* Technical Support & Direct Developer Contact for MLA Umesh Kumar & Team */}
         <div className="max-w-xl w-full bg-gradient-to-r from-blue-950/80 via-slate-900/90 to-blue-900/80 backdrop-blur-md rounded-2xl border-2 border-amber-400/60 p-4 sm:p-5 shadow-2xl text-left space-y-3">
           <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
@@ -248,7 +313,7 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
               <Mail className="w-3.5 h-3.5 text-amber-400 shrink-0" />
               <span>kainturarobin@gmail.com</span>
             </a>
-            <span className="text-[10px] text-blue-300 font-medium">Robin Technologies</span>
+            <span className="text-[10px] text-amber-300 font-medium">Lead Portal Architect</span>
           </div>
         </div>
 
@@ -279,6 +344,138 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
       <div className="relative z-10 w-full">
         <TricolorStripe className="h-2" />
       </div>
+
+      {/* Royal Sealed Letter Modal */}
+      {isLetterOpen && (
+        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto animate-fadeIn">
+          <div className="relative max-w-3xl w-full my-auto bg-[#faf7f0] text-slate-900 rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] border-4 border-amber-600/40 overflow-hidden text-left font-devanagari">
+            
+            {/* Top Tricolor Accent Stripe on Letterhead */}
+            <div className="h-2 w-full bg-gradient-to-r from-[#0033A0] via-[#FF671F] to-[#046A38]"></div>
+
+            {/* Top Toolbar / Close */}
+            <div className="flex items-center justify-between px-6 py-4 border-b border-amber-800/15 bg-amber-50/70">
+              <div className="flex items-center space-x-2">
+                <span className="w-3 h-3 rounded-full bg-amber-600"></span>
+                <span className="text-xs font-bold text-amber-950 uppercase tracking-widest">
+                  ॥ सादर समर्पित पत्र ॥
+                </span>
+              </div>
+              <button 
+                onClick={() => setIsLetterOpen(false)}
+                className="w-9 h-9 rounded-full bg-amber-900/10 hover:bg-amber-900/20 text-amber-950 flex items-center justify-center transition font-bold text-lg"
+                title="पत्र बंद करें"
+              >
+                ✕
+              </button>
+            </div>
+
+            {/* Letter Body Content */}
+            <div className="p-6 sm:p-10 space-y-6 max-h-[78vh] overflow-y-auto leading-relaxed text-sm sm:text-base text-slate-800">
+              
+              {/* Letterhead Header */}
+              <div className="border-b-2 border-amber-800/20 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-2 text-xs text-amber-950/80">
+                <div>
+                  <p className="font-bold text-base text-amber-950">रोबिन सिंह कैंतूरा</p>
+                  <p>वेब पोर्टल डेवलपर एवं तकनीकी सलाहकार</p>
+                  <p>देहरादून, उत्तराखंड</p>
+                </div>
+                <div className="text-left sm:text-right">
+                  <p className="font-semibold">दिनांक: 30 नवंबर 2026</p>
+                  <p className="text-emerald-800 font-bold">आधिकारिक डोमेन सुरक्षा पहल</p>
+                </div>
+              </div>
+
+              {/* Subject */}
+              <div className="bg-amber-100/70 border-l-4 border-amber-600 p-3.5 rounded-r-xl text-xs sm:text-sm font-bold text-amber-950">
+                विषय: माननीय राष्ट्रीय अध्यक्षा जी एवं माननीय मुख्य संरक्षक (विधायक जी) के सादर संज्ञानार्थ — पार्टी के आधिकारिक डिजिटल डोमेन एवं रणनीतिक सुरक्षा के संदर्भ में
+              </div>
+
+              {/* Salutation */}
+              <div className="space-y-1">
+                <p className="font-bold text-base text-slate-900">
+                  आदरणीय राष्ट्रीय अध्यक्षा जी एवं माननीय विधायक जी,
+                </p>
+                <p className="text-slate-700">सप्रेम नमस्कार।</p>
+              </div>
+
+              {/* Paras */}
+              <p className="text-justify text-slate-800 leading-relaxed">
+                एक तकनीकी विशेषज्ञ एवं देवभूमि के विकास के प्रति समर्पित शुभचिंतक होने के नाते, मैंने यह महसूस किया कि आज के डिजिटल युग में किसी भी राजनीतिक दल के लिए उसका आधिकारिक वेब डोमेन ही उसकी सबसे मजबूत पहचान, विश्वसनीयता और बौद्धिक पूंजी होता है।
+              </p>
+
+              <div className="bg-orange-50/80 border border-orange-200/80 p-4 rounded-2xl space-y-2">
+                <p className="font-bold text-orange-950 text-sm">
+                  ⚠️ तकनीकी चूक एवं रणनीतिक विश्लेषण:
+                </p>
+                <p className="text-justify text-slate-800 leading-relaxed text-xs sm:text-sm">
+                  पार्टी के डिजिटल गठन के दौरान मैंने एक गंभीर रणनीतिक व तकनीकी चूक पर ध्यान दिया—पार्टी की वर्तमान तकनीकी टीम ने केवल <strong>.com</strong> डोमेन लिया, जो कि मूलतः व्यापारिक व व्यावसायिक कंपनियों (Commercial Entities) के लिए होता है। जबकि किसी भी राजनीतिक दल, जन-आंदोलन और संवैधानिक संगठन के लिए वैश्विक व राष्ट्रीय स्तर पर <strong>.org (Organization)</strong> और <strong>.in (India)</strong> ही सर्वाधिक प्रतिष्ठित, प्रामाणिक और अनिवार्य मानक माने जाते हैं।
+                </p>
+              </div>
+
+              <div className="space-y-2.5">
+                <p className="font-bold text-slate-900 text-sm sm:text-base">
+                  यदि समय रहते यह कदम न उठाया जाता, तो दल के समक्ष निम्नलिखित गंभीर खतरे थे:
+                </p>
+                <div className="space-y-2 text-xs sm:text-sm">
+                  <div className="flex items-start gap-2.5 bg-white/70 p-3 rounded-xl border border-amber-900/10">
+                    <span className="font-black text-amber-700 shrink-0">१.</span>
+                    <p><strong>प्रतिद्वंद्वियों व साइबर दलालों का खतरा:</strong> पार्टी द्वारा .org व .in खुला छोड़ देने से विपक्षी दलों या साइबर-माफियाओं द्वारा इन मुख्य डोमेन को खरीदकर फर्जी समानांतर वेबसाइट चलाने, भ्रामक प्रचार करने या भविष्य में भारी राशि की सौदेबाजी करने का खुला अवसर था।</p>
+                  </div>
+                  <div className="flex items-start gap-2.5 bg-white/70 p-3 rounded-xl border border-amber-900/10">
+                    <span className="font-black text-amber-700 shrink-0">२.</span>
+                    <p><strong>पार्टी की साख व प्रमाणिकता:</strong> मतदाता, चुनाव आयोग एवं राष्ट्रीय मीडिया किसी भी राजनीतिक दल को .org व .in पर ही सर्वाधिक आधिकारिक और विश्वसनीय मानते हैं।</p>
+                  </div>
+                  <div className="flex items-start gap-2.5 bg-white/70 p-3 rounded-xl border border-amber-900/10">
+                    <span className="font-black text-amber-700 shrink-0">३.</span>
+                    <p><strong>लाखों की आर्थिक व कानूनी क्षति की बचत:</strong> यदि यह डोमेन साइबर दलालों के हाथ लग जाता, तो बाद में इसे हासिल करने हेतु अत्यधिक समय, कानूनी प्रक्रिया और बड़ा आर्थिक नुकसान झेलना पड़ता।</p>
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-justify text-slate-800 leading-relaxed">
+                इस तकनीकी जोखिम को भांपते हुए, मैंने त्वरित व्यक्तिगत पहल करके बिना किसी विलंब के पार्टी का मुख्य आधिकारिक डोमेन <strong>jannirmanparty.org</strong> समय रहते सुरक्षित (Acquire) किया और इस पर विश्वस्तरीय, सुरक्षित एवं चुनाव-तैयार (Election-Ready) डिजिटल पोर्टल का निर्माण किया।
+              </p>
+
+              {/* Direct Benefits */}
+              <div className="bg-emerald-50/90 border border-emerald-200 p-4 rounded-2xl space-y-2">
+                <p className="font-bold text-emerald-950 text-sm">
+                  ✓ इस पहल से पार्टी एवं नेतृत्व को हुए प्रत्यक्ष लाभ:
+                </p>
+                <ul className="space-y-1.5 text-xs sm:text-sm text-slate-800 list-disc list-inside">
+                  <li><strong>डिजिटल संप्रभुता व ब्रांड सुरक्षा:</strong> पार्टी का मूल नाम किसी तीसरे पक्ष के हाथों जाने से बच गया और डिजिटल पहचान 100% सुरक्षित रही।</li>
+                  <li><strong>फर्जीवाड़े पर पूर्ण विराम:</strong> किसी भी तीसरे पक्ष द्वारा पार्टी के नाम पर डिजिटल ठगी या समानांतर पोर्टल चलाने का रास्ता हमेशा के लिए बंद हो गया।</li>
+                  <li><strong>लोकार्पण हेतु तैयार मंच:</strong> पार्टी को आधिकारिक लोकार्पण हेतु एक अत्याधुनिक, पारदर्शी और सशक्त डिजिटल इंफ्रास्ट्रक्चर प्राप्त हुआ।</li>
+                </ul>
+              </div>
+
+              <p className="text-justify text-slate-800 leading-relaxed font-medium">
+                यह संपूर्ण डिजिटल परिसंपत्ति और पोर्टल माननीय विधायक जी एवं पार्टी नेतृत्व के मार्गदर्शन में समर्पित करने हेतु पूर्णतः तैयार है। आपके निर्देशानुसार इसके समस्त प्रशासनिक क्रेडेंशियल्स व आधिकारिक हैंडओवर प्रक्रिया संपन्न कर दी जाएगी।
+              </p>
+
+              {/* Sign-off */}
+              <div className="pt-6 border-t border-amber-800/20 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
+                <div>
+                  <p className="text-xs text-slate-600">सादर एवं विनीत,</p>
+                  <p className="font-black text-lg text-slate-900 mt-1">रोबिन सिंह कैंतूरा</p>
+                  <div className="text-xs text-slate-700 space-y-0.5 mt-1">
+                    <p>📞 <a href="tel:+919997094002" className="text-orange-700 font-bold hover:underline">+91 9997094002</a></p>
+                    <p>✉️ <a href="mailto:kainturarobin@gmail.com" className="text-blue-700 font-bold hover:underline">kainturarobin@gmail.com</a></p>
+                  </div>
+                </div>
+
+                <button
+                  onClick={() => setIsLetterOpen(false)}
+                  className="bg-amber-800 hover:bg-amber-900 text-white px-6 py-2.5 rounded-xl font-bold text-xs shadow-md transition"
+                >
+                  पत्र मोड़ें / बंद करें (Close Letter)
+                </button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* VIP Unlock Passcode Modal */}
       {showPinModal && (
