@@ -77,15 +77,15 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
       {/* Top Header */}
       <header className="relative z-10 max-w-7xl mx-auto w-full px-6 py-6 flex items-center justify-between">
         <div className="flex items-center space-x-3.5">
-          {/* Party Flag Badge */}
-          <div className="w-11 h-11 rounded-xl overflow-hidden shadow-xl border-2 border-white/80 flex flex-col">
+          {/* Party Flag Badge / Logo */}
+          <div className="w-11 h-11 rounded-xl overflow-hidden shadow-xl border-2 border-white/80 flex flex-col blur-[6px] select-none">
             <div className="h-1/3 bg-[#0033A0]"></div>
             <div className="h-1/3 bg-[#FF671F] flex items-center justify-center">
               <span className="text-[9px] font-black text-white">JNP</span>
             </div>
             <div className="h-1/3 bg-[#046A38]"></div>
           </div>
-          <div>
+          <div className="blur-[6px] select-none">
             <h2 className="text-xl sm:text-2xl font-black font-devanagari tracking-tight text-white">
               {partyInfo.name.hi}
             </h2>
@@ -118,7 +118,7 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
         <div className="space-y-4 max-w-3xl">
           <h1 className="text-4xl sm:text-6xl font-black font-devanagari tracking-tight leading-tight">
             <span>जन परिवर्तन से </span>
-            <span className="text-[#FF671F] block sm:inline">जन निर्माण</span>
+            <span className="text-[#FF671F] block sm:inline blur-[6px] select-none">जन निर्माण</span>
           </h1>
           <p className="text-base sm:text-xl text-blue-100 font-medium leading-relaxed font-devanagari">
             देवभूमि उत्तराखंड के स्वाभिमान, सामाजिक न्याय, किसान समृद्धि और रिवर्स माइग्रेशन के नए युग का डिजिटल सूत्रपात।
@@ -157,7 +157,7 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="flex items-center space-x-3">
-              <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-orange-400 shrink-0">
+              <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-orange-400 shrink-0 blur-[6px] select-none">
                 <LeaderAvatar 
                   src={leadership[0].image} 
                   name={leadership[0].name.hi} 
@@ -167,13 +167,13 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
                 />
               </div>
               <div>
-                <h4 className="font-bold text-white text-sm font-devanagari">श्रीमती सोनिया शर्मा</h4>
+                <h4 className="font-bold text-white text-sm font-devanagari blur-[6px] select-none inline-block">श्रीमती सोनिया शर्मा</h4>
                 <p className="text-[11px] text-orange-200">राष्ट्रीय अध्यक्ष एवं संस्थापिका</p>
               </div>
             </div>
 
             <div className="flex items-center space-x-3">
-              <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-blue-400 shrink-0">
+              <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-blue-400 shrink-0 blur-[6px] select-none">
                 <LeaderAvatar 
                   src={leadership[1].image} 
                   name={leadership[1].name.hi} 
@@ -183,14 +183,14 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
                 />
               </div>
               <div>
-                <h4 className="font-bold text-white text-sm font-devanagari">श्री उमेश कुमार शर्मा</h4>
+                <h4 className="font-bold text-white text-sm font-devanagari blur-[6px] select-none inline-block">श्री उमेश कुमार शर्मा</h4>
                 <p className="text-[11px] text-orange-200">मुख्य संरक्षक (पूर्व विधायक, खानपुर)</p>
               </div>
             </div>
           </div>
 
           <div className="pt-2 text-xs text-blue-200 border-t border-white/10 text-center font-medium">
-            "माननीय विधायक श्री उमेश कुमार जी द्वारा आधिकारिक लोकार्पण के उपरांत यह पोर्टल समस्त जनता के लिए पूर्णतः लाइव होगा।"
+            "माननीय संरक्षक <span className="blur-[6px] select-none inline-block">श्री उमेश कुमार जी</span> द्वारा आधिकारिक लोकार्पण के उपरांत यह पोर्टल समस्त जनता के लिए पूर्णतः लाइव होगा।"
           </div>
         </div>
 
@@ -215,7 +215,7 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
                 <span>Developed by: <strong className="text-amber-300">Mr. Robin Singh Kaintura</strong></span>
               </div>
               <p className="text-[11px] text-blue-200">
-                माननीय विधायक उमेश कुमार जी एवं पार्टी टीम पोर्टल रिव्यू, डेमो एक्सेस व कस्टमाइजेशन हेतु सीधे संपर्क कर सकते हैं।
+                माननीय संरक्षक <span className="blur-[6px] select-none inline-block">श्री उमेश कुमार जी</span> एवं पार्टी टीम पोर्टल रिव्यू, डेमो एक्सेस व कस्टमाइजेशन हेतु सीधे संपर्क कर सकते हैं।
               </p>
             </div>
 
@@ -268,7 +268,7 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
       {/* Footer */}
       <footer className="relative z-10 max-w-7xl mx-auto w-full px-6 py-4 flex flex-col md:flex-row justify-between items-center text-xs text-blue-200 gap-2 border-t border-white/10">
         <div>
-          मुख्यालय: {partyInfo.headquarters.registered.hi}
+          मुख्यालय: <span className="blur-[6px] select-none inline-block">{partyInfo.headquarters.registered.hi}</span>
         </div>
         <div className="text-center md:text-right text-xs">
           <span>Developed by: <strong className="text-white">Mr. Robin Singh Kaintura</strong> (<a href="tel:+919997094002" className="text-amber-300 hover:underline">+91 9997094002</a> | <a href="mailto:kainturarobin@gmail.com" className="text-amber-300 hover:underline">kainturarobin@gmail.com</a>)</span>
@@ -295,7 +295,7 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
                     वीआईपी ट्रायल एक्सेस (VIP Passcode)
                   </h3>
                   <p className="text-[11px] text-gray-400">
-                    माननीय विधायक उमेश कुमार जी एवं पार्टी नेतृत्व हेतु
+                    माननीय संरक्षक <span className="blur-[6px] select-none inline-block">श्री उमेश कुमार जी</span> एवं पार्टी नेतृत्व हेतु
                   </p>
                 </div>
               </div>
