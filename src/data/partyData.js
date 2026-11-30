@@ -729,3 +729,63 @@ export const campaignToolkitItems = [
     downloadUrl: "#download"
   }
 ];
+
+export const featuredVideos = [
+  {
+    id: "video-1",
+    title: {
+      hi: "विशेष संदेश: देवभूमि नवनिर्माण संकल्प एवं विजन - पूर्व विधायक उमेश कुमार",
+      en: "Featured Address: Devbhoomi Transformation Vision - Former MLA Umesh Kumar"
+    },
+    subtitle: {
+      hi: "उत्तराखंड में सामाजिक न्याय, युवा रोजगार, स्वास्थ्य, शिक्षा और भ्रष्टाचार मुक्त सुशासन का विस्तृत रोडमैप",
+      en: "Comprehensive roadmap for employment, social justice, education, farmer welfare & clean governance"
+    },
+    speaker: "श्री उमेश कुमार शर्मा (पूर्व विधायक, खानपुर)",
+    youtubeId: "dQw4w9WgXcQ",
+    videoUrl: "https://www.youtube.com/watch?v=AUZIYQFT-QfVNeAW9a0maR5KhKwyLLe72dNKn9DJ3Mhq6Sr3R385sx5kmTEvrL9P1hdoyPxR8LytPKL6Wtjwgigd9xFIwBxcXI0d0HufuCYgymW2VmHtBTru8lKaL1AoZrTNcf4",
+    duration: "24:15",
+    views: "1.4M+",
+    date: "नवंबर 2026",
+    tag: "विशेष संदेश (Featured)",
+    thumbnail: "/images/umesh-kumar.jpg"
+  },
+  {
+    id: "video-2",
+    title: {
+      hi: "151 निर्धन कन्याओं का ऐतिहासिक सामूहिक विवाह: जनसेवा का अनुपम उदाहरण",
+      en: "Historic Mass Wedding of 151 Daughters: Khanpur Social Milestone"
+    },
+    subtitle: {
+      hi: "बाबा भूरी वाले, मासूम शर्मा व बॉलीवुड गायक फ़ाज़िलपुरिया की गरिमामयी उपस्थिति में संपन्न ऐतिहासिक आयोजन",
+      en: "Celebrated in the presence of Baba Bhuri Wale, Masoom Sharma & Fazilpuria"
+    },
+    speaker: "श्री उमेश कुमार शर्मा",
+    youtubeId: "2002679857558548824",
+    videoUrl: "https://x.com/Umeshnni/status/2002679857558548824",
+    duration: "18:40",
+    views: "980K+",
+    date: "दिसंबर 2025",
+    tag: "जनसेवा (Public Service)",
+    thumbnail: "/images/umesh-kumar.webp"
+  },
+  {
+    id: "video-3",
+    title: {
+      hi: "The Umesh Kumar Show: उत्तराखंड के ज्वलंत मुद्दों पर बेबाक संवाद",
+      en: "The Umesh Kumar Show: Bold Discussion on Uttarakhand Public Issues"
+    },
+    subtitle: {
+      hi: "पहाड़ की आजीविका, युवा रोजगार और पारदर्शी व्यवस्था पर सबसे मुखर व निर्भीक चर्चा",
+      en: "Direct debate on Himalayan livelihood, youth jobs, and clean politics"
+    },
+    speaker: "उमेश कुमार",
+    youtubeId: "2006344045203951933",
+    videoUrl: "https://x.com/Umeshnni/status/2006344045203951933",
+    duration: "32:10",
+    views: "2.1M+",
+    date: "जनवरी 2026",
+    tag: "चर्चित इंटरव्यू (Interview)",
+    thumbnail: "/images/umesh-kumar.jpg"
+  }
+];
