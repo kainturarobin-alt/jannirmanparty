@@ -23,10 +23,12 @@ import { partyInfo, leadership } from '../data/partyData';
 import TricolorStripe from './TricolorStripe';
 import LeaderAvatar from './LeaderAvatar';
 import confetti from 'canvas-confetti';
+import { checkRateLimit, resetRateLimit } from '../utils/security';
 
 export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate }) {
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState(false);
+  const [pinLockoutMsg, setPinLockoutMsg] = useState('');
   const [showPinModal, setShowPinModal] = useState(false);
   
   // Envelope Password & Letter States
@@ -34,6 +36,7 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
   const [showEnvelopePassModal, setShowEnvelopePassModal] = useState(false);
   const [envelopePassword, setEnvelopePassword] = useState('');
   const [envelopePassError, setEnvelopePassError] = useState(false);
+  const [envelopeLockoutMsg, setEnvelopeLockoutMsg] = useState('');
   
   // Countdown timer to Dec 15, 2026
   const [timeLeft, setTimeLeft] = useState({
@@ -58,12 +61,19 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
 
   const handleVerifyPin = (e) => {
     e.preventDefault();
+    const rateCheck = checkRateLimit('vip_passcode', 5, 60000);
+    if (!rateCheck.allowed) {
+      setPinLockoutMsg(`सुरक्षा लॉक: अत्यधिक गलत प्रयास! कृपया ${rateCheck.retryAfterSec} सेकंड प्रतीक्षा करें।`);
+      return;
+    }
+    setPinLockoutMsg('');
     const cleanPin = pinInput.trim().toUpperCase();
     // Secure VIP Passcodes known only to Robin and authorized leadership
     if (cleanPin === 'UMESH2026' || cleanPin === 'ROBIN9997' || cleanPin === 'JNP@UK2026' || cleanPin === '9997094002') {
       try {
         confetti({ particleCount: 120, spread: 80, origin: { y: 0.5 } });
       } catch (err) {}
+      resetRateLimit('vip_passcode');
       onUnlockVIP();
     } else {
       setPinError(true);
@@ -72,10 +82,17 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
 
   const handleVerifyEnvelopePassword = (e) => {
     e.preventDefault();
+    const rateCheck = checkRateLimit('envelope_passcode', 5, 60000);
+    if (!rateCheck.allowed) {
+      setEnvelopeLockoutMsg(`सुरक्षा लॉक: अत्यधिक गलत प्रयास! कृपया ${rateCheck.retryAfterSec} सेकंड प्रतीक्षा करें।`);
+      return;
+    }
+    setEnvelopeLockoutMsg('');
     if (envelopePassword.trim() === 'ChiefMinister@2032') {
       try {
         confetti({ particleCount: 90, spread: 70, origin: { y: 0.5 } });
       } catch (err) {}
+      resetRateLimit('envelope_passcode');
       setShowEnvelopePassModal(false);
       setEnvelopePassError(false);
       setEnvelopePassword('');
@@ -550,6 +567,11 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
                     गलत पासवर्ड! यह पत्र केवल अधिकृत नेतृत्व हेतु सुरक्षित है।
                   </p>
                 )}
+                {envelopeLockoutMsg && (
+                  <p className="text-xs text-amber-300 font-bold mt-1 bg-amber-900/30 p-2 rounded-lg border border-amber-500/40">
+                    {envelopeLockoutMsg}
+                  </p>
+                )}
               </div>
 
               <button
@@ -618,6 +640,11 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
                 {pinError && (
                   <p className="text-xs text-red-400 font-medium mt-1">
                     गलत पासकोड! अनाधिकृत प्रवेश वर्जित है। कृपया सही गोपनीय पासकोड दर्ज करें या तकनीकी सहायता हेतु रोबिन सिंह कैन्तुरा (+91 9997094002) से संपर्क करें।
+                  </p>
+                )}
+                {pinLockoutMsg && (
+                  <p className="text-xs text-amber-300 font-bold mt-1 bg-amber-900/30 p-2 rounded-lg border border-amber-500/40">
+                    {pinLockoutMsg}
                   </p>
                 )}
               </div>

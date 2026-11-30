@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { UserCheck, Shield, Lock, Phone, X, CheckCircle2, Sparkles } from 'lucide-react';
 import { translations } from '../data/translations';
 import confetti from 'canvas-confetti';
+import { checkRateLimit, resetRateLimit, sanitizeInput } from '../utils/security';
 
 export default function LoginModal({ isOpen, onClose, role = 'karyakarta', lang, onLoginSuccess }) {
   const [selectedRole, setSelectedRole] = useState(role);
