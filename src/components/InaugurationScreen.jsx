@@ -108,7 +108,7 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#001848] via-[#002270] to-[#01331B] text-white flex flex-col justify-between relative overflow-hidden select-none">
+    <div className="min-h-screen bg-gradient-to-br from-[#001848] via-[#002270] to-[#01331B] text-white flex flex-col justify-between relative overflow-hidden select-none print:overflow-visible print:min-h-0 print:h-auto print:bg-white print:select-text">
       
       {/* Background Glows and Tricolor Accents */}
       <div className="absolute top-0 inset-x-0">
@@ -391,10 +391,10 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
 
       {/* Royal Sealed Letter Modal */}
       {isLetterOpen && (
-        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto animate-fadeIn">
+        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto animate-fadeIn print:static print:p-0 print:bg-white print:overflow-visible print:block">
           <div 
             id="printable-letter"
-            className="relative max-w-3xl w-full my-auto bg-[#faf7f0] text-slate-900 rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] border-4 border-amber-600/40 overflow-hidden text-left font-devanagari"
+            className="relative max-w-3xl w-full my-auto bg-[#faf7f0] text-slate-900 rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] border-4 border-amber-600/40 overflow-hidden text-left font-devanagari print:border-none print:shadow-none print:rounded-none print:max-w-none print:my-0 print:overflow-visible print:static print:bg-white"
           >
             
             {/* Top Tricolor Accent Stripe on Letterhead */}
@@ -429,7 +429,7 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
             </div>
 
             {/* Letter Body Content */}
-            <div className="p-6 sm:p-10 space-y-6 max-h-[78vh] overflow-y-auto leading-relaxed text-sm sm:text-base text-slate-800">
+            <div className="p-6 sm:p-10 space-y-6 max-h-[78vh] overflow-y-auto leading-relaxed text-sm sm:text-base text-slate-800 print:max-h-none print:h-auto print:overflow-visible print:p-0">
               
               {/* Letterhead Header */}
               <div className="border-b-2 border-amber-800/20 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-2 text-xs text-amber-950/80">

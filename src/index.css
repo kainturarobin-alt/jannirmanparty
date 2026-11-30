@@ -85,71 +85,106 @@
   background: #FF671F;
 }
 
-/* Print Styles for Official 80G Receipt, Digital Membership Card & Certificate */
+/* Print Styles for Official 80G Receipt, Digital Membership Card, Certificate & Full Letter */
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 15mm 15mm 15mm;
+  }
+
   header, footer, nav, button, .no-print {
     display: none !important;
   }
-  body {
+
+  html, body, #root {
+    margin: 0 !important;
+    padding: 0 !important;
     background: white !important;
     color: black !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
   }
+
   body * {
     visibility: hidden;
   }
+
+  /* Printable Letter Styles (Full Page Flow & Pagination) */
+  #printable-letter, #printable-letter * {
+    visibility: visible;
+  }
+
+  #printable-letter {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: white !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  #printable-letter .overflow-y-auto,
+  #printable-letter [class*="max-h-"] {
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  #printable-letter p,
+  #printable-letter .space-y-2 > div,
+  #printable-letter ul {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Printable Receipt Styles */
   #printable-receipt, #printable-receipt * {
     visibility: visible;
   }
   #printable-receipt {
-    position: absolute;
-    left: 0;
-    top: 0;
+    position: static !important;
+    display: block !important;
     width: 100% !important;
     max-width: 800px !important;
-    margin: 0 auto;
+    margin: 0 auto !important;
     border: 2px solid #333 !important;
     box-shadow: none !important;
     padding: 24px !important;
     background: white !important;
   }
+
+  /* Printable Card Styles */
   #printable-card, #printable-card * {
     visibility: visible;
   }
   #printable-card {
-    position: absolute;
-    left: 50%;
-    top: 40px;
-    transform: translateX(-50%);
+    position: static !important;
+    display: block !important;
+    margin: 40px auto 0 auto !important;
     box-shadow: none !important;
     border: 2px solid #333 !important;
   }
+
+  /* Printable Certificate Styles */
   #printable-certificate, #printable-certificate * {
     visibility: visible;
   }
   #printable-certificate {
-    position: absolute;
-    left: 0;
-    top: 0;
+    position: static !important;
+    display: block !important;
     width: 100% !important;
     max-width: 900px !important;
-    margin: 0 auto;
+    margin: 0 auto !important;
     box-shadow: none !important;
     border: 4px solid #b45309 !important;
     background: white !important;
-  }
-  #printable-letter, #printable-letter * {
-    visibility: visible;
-  }
-  #printable-letter {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100% !important;
-    max-width: 850px !important;
-    margin: 0 auto;
-    box-shadow: none !important;
-    border: 2px solid #b45309 !important;
-    background: #faf7f0 !important;
-    padding: 24px !important;
   }
 }
