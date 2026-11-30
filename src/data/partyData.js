@@ -743,7 +743,7 @@ export const featuredVideos = [
   {
     id: "video-1",
     title: {
-      hi: "विशेष संदेश: देवभूमि नवनिर्माण संकल्प एवं विजन - पूर्व विधायक उमेश कुमार",
+      hi: "The Umesh Kumar Show: देवभूमि नवनिर्माण संकल्प एवं विजन - पूर्व विधायक उमेश कुमार",
       en: "Featured Address: Devbhoomi Transformation Vision - Former MLA Umesh Kumar"
     },
     subtitle: {
@@ -751,12 +751,12 @@ export const featuredVideos = [
       en: "Comprehensive roadmap for employment, social justice, education, farmer welfare & clean governance"
     },
     speaker: "श्री उमेश कुमार शर्मा (पूर्व विधायक, खानपुर)",
-    youtubeId: "dQw4w9WgXcQ",
-    videoUrl: "https://www.youtube.com/watch?v=AUZIYQFT-QfVNeAW9a0maR5KhKwyLLe72dNKn9DJ3Mhq6Sr3R385sx5kmTEvrL9P1hdoyPxR8LytPKL6Wtjwgigd9xFIwBxcXI0d0HufuCYgymW2VmHtBTru8lKaL1AoZrTNcf4",
-    duration: "24:15",
+    youtubeId: "BfX5JdUytVs",
+    videoUrl: "https://www.youtube.com/watch?v=BfX5JdUytVs",
+    duration: "48:25",
     views: "1.4M+",
     date: "नवंबर 2026",
-    tag: "विशेष संदेश (Featured)",
+    tag: "विशेष पॉडकास्ट (Podcast)",
     thumbnail: "/images/umesh-kumar.jpg"
   },
   {
@@ -766,12 +766,12 @@ export const featuredVideos = [
       en: "Historic Mass Wedding of 151 Daughters: Khanpur Social Milestone"
     },
     subtitle: {
-      hi: "बाबा भूरी वाले, मासूम शर्मा व बॉलीवुड गायक फ़ाज़िलपुरिया की गरिमामयी उपस्थिति में संपन्न ऐतिहासिक आयोजन",
-      en: "Celebrated in the presence of Baba Bhuri Wale, Masoom Sharma & Fazilpuria"
+      hi: "खानपुर विधानसभा में 151 जरूरतमंद बेटियों का विवाह, कन्यादान एवं विशाल स्वास्थ्य शिविर का सफल आयोजन",
+      en: "Grand community initiative celebrating 151 weddings and healthcare camp in Khanpur"
     },
     speaker: "श्री उमेश कुमार शर्मा",
-    youtubeId: "2002679857558548824",
-    videoUrl: "https://x.com/Umeshnni/status/2002679857558548824",
+    youtubeId: "BfX5JdUytVs",
+    videoUrl: "https://www.youtube.com/watch?v=BfX5JdUytVs",
     duration: "18:40",
     views: "980K+",
     date: "दिसंबर 2025",
@@ -781,20 +781,20 @@ export const featuredVideos = [
   {
     id: "video-3",
     title: {
-      hi: "The Umesh Kumar Show: उत्तराखंड के ज्वलंत मुद्दों पर बेबाक संवाद",
-      en: "The Umesh Kumar Show: Bold Discussion on Uttarakhand Public Issues"
+      hi: "पहाड़ की जवानी और रोजगार: विधानसभा से सड़क तक जनता के हक की लड़ाई",
+      en: "Mountain Youth & Employment: The Battle for Public Rights"
     },
     subtitle: {
-      hi: "पहाड़ की आजीविका, युवा रोजगार और पारदर्शी व्यवस्था पर सबसे मुखर व निर्भीक चर्चा",
+      hi: "पहाड़ की आजीविका, युवा रोजगार, सशक्त भू-कानून और पारदर्शी व्यवस्था पर सबसे मुखर व निर्भीक चर्चा",
       en: "Direct debate on Himalayan livelihood, youth jobs, and clean politics"
     },
-    speaker: "उमेश कुमार",
-    youtubeId: "2006344045203951933",
-    videoUrl: "https://x.com/Umeshnni/status/2006344045203951933",
+    speaker: "श्री उमेश कुमार शर्मा",
+    youtubeId: "BfX5JdUytVs",
+    videoUrl: "https://www.youtube.com/watch?v=BfX5JdUytVs",
     duration: "32:10",
     views: "2.1M+",
     date: "जनवरी 2026",
-    tag: "चर्चित इंटरव्यू (Interview)",
+    tag: "चर्चित वक्तव्य (Address)",
     thumbnail: "/images/umesh-kumar.jpg"
   }
 ];

@@ -31,13 +31,18 @@ export default function LiveStreamBox({ lang }) {
   const activeVideo = featuredVideos[activeIdx] || featuredVideos[0];
 
   // Helper to extract YouTube Embed URL
-  const getEmbedUrl = (url) => {
-    if (!url) return null;
-    const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
-    const match = url.match(regExp);
-    return (match && match[2].length === 11) 
-      ? `https://www.youtube-nocookie.com/embed/${match[2]}?autoplay=1&rel=0`
-      : null;
+  const getEmbedUrl = (val) => {
+    if (!val) return null;
+    const str = String(val).trim();
+    if (/^[a-zA-Z0-9_-]{11}$/.test(str)) {
+      return `https://www.youtube-nocookie.com/embed/${str}?autoplay=1&rel=0&modestbranding=1`;
+    }
+    const regExp = /(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|shorts\/|live\/))([a-zA-Z0-9_-]{11})/;
+    const match = str.match(regExp);
+    if (match && match[1]) {
+      return `https://www.youtube-nocookie.com/embed/${match[1]}?autoplay=1&rel=0&modestbranding=1`;
+    }
+    return null;
   };
 
   const handleSaveCustomVideo = (e) => {
@@ -50,7 +55,9 @@ export default function LiveStreamBox({ lang }) {
     }
   };
 
-  const currentEmbed = customVideoUrl ? getEmbedUrl(customVideoUrl) : null;
+  const currentEmbed = customVideoUrl 
+    ? getEmbedUrl(customVideoUrl) 
+    : getEmbedUrl(activeVideo?.youtubeId || activeVideo?.videoUrl);
 
   return (
     <section className="py-16 bg-gradient-to-b from-gray-950 via-slate-900 to-gray-950 text-white relative overflow-hidden">
@@ -118,56 +125,29 @@ export default function LiveStreamBox({ lang }) {
               
               {/* If playing custom/embedded YouTube video */}
               {isPlaying && currentEmbed ? (
-                <iframe
-                  src={currentEmbed}
-                  title="Umesh Kumar Featured Video"
-                  className="w-full h-full border-0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                ></iframe>
-              ) : isPlaying ? (
-                /* Simulated High Quality Player with Video Details */
-                <div className="relative w-full h-full bg-black flex items-center justify-center p-6 text-center animate-fadeIn">
-                  <img 
-                    src={activeVideo.thumbnail} 
-                    alt={activeVideo.speaker} 
-                    className="absolute inset-0 w-full h-full object-cover filter brightness-50"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/40"></div>
-                  
-                  <div className="relative z-10 max-w-lg space-y-4">
-                    <span className="inline-block bg-[#FF671F] text-white px-3 py-1 rounded-full text-xs font-bold shadow">
-                      {activeVideo.tag}
-                    </span>
-                    <h3 className="text-xl sm:text-2xl font-bold font-devanagari text-white leading-snug">
-                      {activeVideo.title[lang]}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-gray-300">
-                      {activeVideo.subtitle[lang]}
-                    </p>
-                    <div className="pt-2 flex justify-center gap-3">
-                      <a
-                        href={activeVideo.videoUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="bg-red-600 hover:bg-red-700 text-white px-6 py-2.5 rounded-full text-xs font-bold flex items-center space-x-2 shadow-xl transition transform hover:scale-105"
-                      >
-                        <Play className="w-4 h-4 fill-white" />
-                        <span>पूर्ण वीडियो देखें (Watch Full Video)</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                      <button
-                        onClick={() => setIsPlaying(false)}
-                        className="bg-white/20 hover:bg-white/30 text-white px-4 py-2.5 rounded-full text-xs font-semibold transition"
-                      >
-                        बंद करें
-                      </button>
-                    </div>
-                  </div>
+                <div className="relative w-full h-full bg-black">
+                  <iframe
+                    src={currentEmbed}
+                    title={activeVideo.title[lang] || "Umesh Kumar Featured Video"}
+                    className="w-full h-full border-0 absolute inset-0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                  ></iframe>
+                  {/* Floating Close Button */}
+                  <button
+                    onClick={() => setIsPlaying(false)}
+                    className="absolute top-3 right-3 z-30 bg-black/85 hover:bg-black text-white px-3 py-1.5 rounded-full text-xs font-bold border border-white/30 backdrop-blur-md shadow-lg transition flex items-center space-x-1"
+                    title="प्लेयर बंद करें"
+                  >
+                    <span>✕ बंद करें</span>
+                  </button>
                 </div>
               ) : (
                 /* Thumbnail Screen with Umesh Kumar Photo & Play Button */
-                <>
+                <div 
+                  onClick={() => setIsPlaying(true)}
+                  className="relative w-full h-full cursor-pointer group"
+                >
                   <img 
                     src={activeVideo.thumbnail} 
                     alt={activeVideo.speaker} 
@@ -200,15 +180,12 @@ export default function LiveStreamBox({ lang }) {
                   </div>
 
                   {/* Center Play Button Overlay */}
-                  <div 
-                    onClick={() => setIsPlaying(true)}
-                    className="absolute inset-0 flex flex-col items-center justify-center cursor-pointer group-hover:scale-105 transition-transform"
-                  >
+                  <div className="absolute inset-0 flex flex-col items-center justify-center group-hover:scale-105 transition-transform">
                     <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-[#FF671F] to-orange-400 flex items-center justify-center text-white shadow-2xl ring-4 ring-white/30 transform group-hover:rotate-6 transition">
                       <Play className="w-9 h-9 fill-white ml-1.5" />
                     </div>
                     <span className="mt-3 bg-black/80 backdrop-blur-md text-white text-xs font-bold px-4 py-1.5 rounded-full border border-white/20 shadow">
-                      ▶️ वीडियो देखने के लिए क्लिक करें
+                      ▶️ वीडियो सीधे यहीं चलाएं (Play on Website)
                     </span>
                   </div>
 
@@ -226,7 +203,7 @@ export default function LiveStreamBox({ lang }) {
                       HD 1080p
                     </span>
                   </div>
-                </>
+                </div>
               )}
 
             </div>
@@ -243,22 +220,31 @@ export default function LiveStreamBox({ lang }) {
               </div>
 
               <div className="flex items-center space-x-2 shrink-0">
+                <button
+                  onClick={() => setIsPlaying(!isPlaying)}
+                  className="flex items-center space-x-1.5 bg-[#FF671F] hover:bg-[#e0530a] text-white px-4 py-2 rounded-xl text-xs font-bold transition shadow"
+                >
+                  {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 fill-white" />}
+                  <span>{isPlaying ? 'रोकें (Pause)' : 'यहाँ चलाएं (Play on Page)'}</span>
+                </button>
+
                 <a
                   href={activeVideo.videoUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center space-x-1.5 bg-red-600/80 hover:bg-red-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition shadow"
+                  className="flex items-center space-x-1.5 bg-white/10 hover:bg-white/20 text-gray-300 hover:text-white px-3 py-2 rounded-xl text-xs font-medium transition"
+                  title="नए टैब में खोलें"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
-                  <span>YouTube पर देखें</span>
+                  <span>YouTube</span>
                 </a>
 
                 <button 
                   onClick={() => {
-                    navigator.clipboard?.writeText(window.location.href);
+                    navigator.clipboard?.writeText(window.location.origin + '#livestream');
                     alert(lang === 'hi' ? 'वीडियो लिंक कॉपी हो गया!' : 'Video link copied!');
                   }}
-                  className="flex items-center space-x-1 bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg text-xs font-semibold transition"
+                  className="flex items-center space-x-1 bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-xs font-semibold transition text-gray-300"
                 >
                   <Share2 className="w-3.5 h-3.5 text-orange-400" />
                   <span>{lang === 'hi' ? 'शेयर' : 'Share'}</span>
@@ -286,7 +272,11 @@ export default function LiveStreamBox({ lang }) {
                 {featuredVideos.map((vid, idx) => (
                   <div 
                     key={vid.id}
-                    onClick={() => { setActiveIdx(idx); setIsPlaying(false); }}
+                    onClick={() => { 
+                      setActiveIdx(idx); 
+                      setCustomVideoUrl(''); 
+                      setIsPlaying(true); 
+                    }}
                     className={`p-3 rounded-xl border transition-all cursor-pointer flex items-start space-x-3 group ${
                       activeIdx === idx 
                         ? 'bg-blue-950/60 border-orange-500/60 shadow-md ring-1 ring-orange-500/30' 
