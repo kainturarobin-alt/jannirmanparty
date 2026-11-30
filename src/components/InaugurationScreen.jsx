@@ -15,6 +15,7 @@ import {
   Award,
   Mail,
   MailOpen,
+  Printer,
   MessageCircle,
   Code,
   UserCheck
@@ -100,6 +101,10 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
     } else {
       setEnvelopePassError(true);
     }
+  };
+
+  const handlePrintLetter = () => {
+    window.print();
   };
 
   return (
@@ -387,26 +392,40 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
       {/* Royal Sealed Letter Modal */}
       {isLetterOpen && (
         <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto animate-fadeIn">
-          <div className="relative max-w-3xl w-full my-auto bg-[#faf7f0] text-slate-900 rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] border-4 border-amber-600/40 overflow-hidden text-left font-devanagari">
+          <div 
+            id="printable-letter"
+            className="relative max-w-3xl w-full my-auto bg-[#faf7f0] text-slate-900 rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] border-4 border-amber-600/40 overflow-hidden text-left font-devanagari"
+          >
             
             {/* Top Tricolor Accent Stripe on Letterhead */}
             <div className="h-2 w-full bg-gradient-to-r from-[#0033A0] via-[#FF671F] to-[#046A38]"></div>
 
-            {/* Top Toolbar / Close */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-amber-800/15 bg-amber-50/70">
+            {/* Top Toolbar / Close & Print */}
+            <div className="flex items-center justify-between px-6 py-4 border-b border-amber-800/15 bg-amber-50/70 no-print">
               <div className="flex items-center space-x-2">
                 <span className="w-3 h-3 rounded-full bg-amber-600"></span>
                 <span className="text-xs font-bold text-amber-950 uppercase tracking-widest">
                   ॥ सादर समर्पित पत्र ॥
                 </span>
               </div>
-              <button 
-                onClick={() => setIsLetterOpen(false)}
-                className="w-9 h-9 rounded-full bg-amber-900/10 hover:bg-amber-900/20 text-amber-950 flex items-center justify-center transition font-bold text-lg"
-                title="पत्र बंद करें"
-              >
-                ✕
-              </button>
+              <div className="flex items-center space-x-2">
+                <button
+                  type="button"
+                  onClick={handlePrintLetter}
+                  className="bg-[#0033A0] hover:bg-blue-800 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow"
+                  title="पत्र प्रिंट करें"
+                >
+                  <Printer className="w-3.5 h-3.5 text-amber-300" />
+                  <span>प्रिंट / PDF</span>
+                </button>
+                <button 
+                  onClick={() => setIsLetterOpen(false)}
+                  className="w-8 h-8 rounded-full bg-amber-900/10 hover:bg-amber-900/20 text-amber-950 flex items-center justify-center transition font-bold text-base"
+                  title="पत्र बंद करें"
+                >
+                  ✕
+                </button>
+              </div>
             </div>
 
             {/* Letter Body Content */}
@@ -503,12 +522,23 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
                   </div>
                 </div>
 
-                <button
-                  onClick={() => setIsLetterOpen(false)}
-                  className="bg-amber-800 hover:bg-amber-900 text-white px-6 py-2.5 rounded-xl font-bold text-xs shadow-md transition"
-                >
-                  पत्र मोड़ें / बंद करें (Close Letter)
-                </button>
+                <div className="flex flex-wrap gap-2.5 w-full sm:w-auto no-print">
+                  <button
+                    type="button"
+                    onClick={handlePrintLetter}
+                    className="bg-[#0033A0] hover:bg-blue-800 text-white px-5 py-2.5 rounded-xl font-bold text-xs shadow-md transition flex items-center justify-center gap-1.5 flex-1 sm:flex-initial"
+                  >
+                    <Printer className="w-4 h-4 text-amber-300" />
+                    <span>पत्र प्रिंट / PDF डाउनलोड करें</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setIsLetterOpen(false)}
+                    className="bg-amber-800 hover:bg-amber-900 text-white px-5 py-2.5 rounded-xl font-bold text-xs shadow-md transition flex-1 sm:flex-initial"
+                  >
+                    पत्र मोड़ें / बंद करें
+                  </button>
+                </div>
               </div>
 
             </div>
