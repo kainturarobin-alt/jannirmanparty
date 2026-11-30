@@ -258,7 +258,7 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
                     विषय: पार्टी के मुख्य आधिकारिक डोमेन (.org एवं .in) तथा रणनीतिक सुरक्षा के संदर्भ में
                   </p>
                   <p className="text-[11px] text-blue-200/90">
-                    प्रेषक: <strong>रोबिन सिंह कैंतूरा</strong> (टिहरी गढ़वाल, उत्तराखंड)
+                    प्रेषक: <strong>रोबिन सिंह कैन्तुरा</strong> (टिहरी गढ़वाल, उत्तराखंड)
                   </p>
                 </div>
               </div>
@@ -299,7 +299,7 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
             <div className="space-y-1">
               <div className="text-sm font-bold text-white flex items-center gap-1.5">
                 <Code className="w-4 h-4 text-amber-400 shrink-0" />
-                <span><strong className="text-amber-300">रोबिन सिंह कैंतूरा</strong> (टिहरी गढ़वाल, उत्तराखंड)</span>
+                <span><strong className="text-amber-300">रोबिन सिंह कैन्तुरा</strong> (टिहरी गढ़वाल, उत्तराखंड)</span>
               </div>
               <p className="text-[11px] text-blue-200">
                 माननीय संरक्षक <span className="blur-[6px] select-none inline-block">श्री उमेश कुमार जी</span> एवं पार्टी टीम पोर्टल रिव्यू, डेमो एक्सेस व कस्टमाइजेशन हेतु सीधे संपर्क कर सकते हैं।
@@ -358,7 +358,7 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
           मुख्यालय: <span className="blur-[6px] select-none inline-block">{partyInfo.headquarters.registered.hi}</span>
         </div>
         <div className="text-center md:text-right text-xs">
-          <span><strong className="text-white">रोबिन सिंह कैंतूरा</strong>, टिहरी गढ़वाल, उत्तराखंड (<a href="tel:+919997094002" className="text-amber-300 hover:underline">+91 9997094002</a> | <a href="mailto:kainturarobin@gmail.com" className="text-amber-300 hover:underline">kainturarobin@gmail.com</a>)</span>
+          <span><strong className="text-white">रोबिन सिंह कैन्तुरा</strong>, टिहरी गढ़वाल, उत्तराखंड (<a href="tel:+919997094002" className="text-amber-300 hover:underline">+91 9997094002</a> | <a href="mailto:kainturarobin@gmail.com" className="text-amber-300 hover:underline">kainturarobin@gmail.com</a>)</span>
         </div>
       </footer>
 
@@ -398,7 +398,7 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
               {/* Letterhead Header */}
               <div className="border-b-2 border-amber-800/20 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-2 text-xs text-amber-950/80">
                 <div>
-                  <p className="font-bold text-base text-amber-950">रोबिन सिंह कैंतूरा</p>
+                  <p className="font-bold text-base text-amber-950">रोबिन सिंह कैन्तुरा</p>
                   <p className="text-amber-900 font-semibold">टिहरी गढ़वाल, उत्तराखंड</p>
                 </div>
                 <div className="text-left sm:text-right">
@@ -478,7 +478,7 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
               <div className="pt-6 border-t border-amber-800/20 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
                 <div>
                   <p className="text-xs text-slate-600">सादर एवं विनीत,</p>
-                  <p className="font-black text-lg text-slate-900 mt-1">रोबिन सिंह कैंतूरा</p>
+                  <p className="font-black text-lg text-slate-900 mt-1">रोबिन सिंह कैन्तुरा</p>
                   <p className="text-xs text-slate-700 font-semibold">टिहरी गढ़वाल, उत्तराखंड</p>
                   <div className="text-xs text-slate-700 space-y-0.5 mt-1">
                     <p>📞 <a href="tel:+919997094002" className="text-orange-700 font-bold hover:underline">+91 9997094002</a></p>
@@ -617,7 +617,7 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
                 />
                 {pinError && (
                   <p className="text-xs text-red-400 font-medium mt-1">
-                    गलत पासकोड! अनाधिकृत प्रवेश वर्जित है। कृपया सही गोपनीय पासकोड दर्ज करें या तकनीकी सहायता हेतु डेवलपर रोबिन सिंह कैंतूरा (+91 9997094002) से संपर्क करें।
+                    गलत पासकोड! अनाधिकृत प्रवेश वर्जित है। कृपया सही गोपनीय पासकोड दर्ज करें या तकनीकी सहायता हेतु रोबिन सिंह कैन्तुरा (+91 9997094002) से संपर्क करें।
                   </p>
                 )}
               </div>
