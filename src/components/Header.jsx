@@ -83,6 +83,7 @@ export default function Header({
       id: 'media',
       label: t.navMedia,
       children: [
+        { id: 'home', label: lang === 'hi' ? 'ताजा घोषणाएं' : 'Announcements', sectionId: 'updates' },
         { id: 'media', label: t.mediaPress, sectionId: 'press' },
         { id: 'media', label: t.mediaGallery, sectionId: 'gallery' },
         { id: 'toolkit', label: t.mediaToolkit }
@@ -204,14 +205,15 @@ export default function Header({
               </button>
             )}
 
-            {/* IT Cell CMS */}
+            {/* Party CRM & IT Cell CMS */}
             <button
               onClick={() => handleNav('admin')}
-              className="hidden sm:flex items-center space-x-1 bg-[#046A38] hover:bg-[#03522b] text-white px-2 py-0.5 sm:px-2.5 sm:py-1 rounded font-medium transition shrink-0 whitespace-nowrap"
-              title="IT Cell Admin Dashboard"
+              className="hidden sm:flex items-center space-x-1.5 bg-gradient-to-r from-[#046A38] to-[#03522b] hover:from-[#03522b] hover:to-[#023e20] text-white px-2.5 py-1 rounded-md font-bold transition shrink-0 whitespace-nowrap shadow-sm border border-emerald-400/30"
+              title="Party CRM, Karyakarta & CMS Management Console"
             >
               <Shield className="w-3.5 h-3.5 text-yellow-300 shrink-0" />
-              <span>{t.adminCMS}</span>
+              <span>{lang === 'hi' ? 'पार्टी CRM एवं CMS' : 'Party CRM & CMS'}</span>
+              <span className="text-[10px] bg-yellow-400 text-slate-950 font-black px-1.5 py-0.2 rounded-full">CRM</span>
             </button>
           </div>
 
@@ -397,7 +399,8 @@ export default function Header({
               className="text-[#046A38] font-bold flex items-center gap-1.5"
             >
               <Shield className="w-4 h-4" />
-              <span>{t.adminCMS}</span>
+              <span>{lang === 'hi' ? 'पार्टी CRM एवं CMS' : 'Party CRM & CMS'}</span>
+              <span className="text-[9px] bg-yellow-400 text-slate-950 font-black px-1.5 py-0.2 rounded-full">CRM</span>
             </button>
             <button
               onClick={() => { setLang(lang === 'hi' ? 'en' : 'hi'); }}

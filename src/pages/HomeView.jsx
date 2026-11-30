@@ -2,6 +2,7 @@ import React from 'react';
 import HeroSlider from '../components/HeroSlider';
 import BreakingTicker from '../components/BreakingTicker';
 import QuickMembershipStrip from '../components/QuickMembershipStrip';
+import UpdatesAnnouncementsSection from '../components/UpdatesAnnouncementsSection';
 import IdeologyPillars from '../components/IdeologyPillars';
 import LeadershipShowcase from '../components/LeadershipShowcase';
 import DevelopmentTracker from '../components/DevelopmentTracker';
@@ -43,6 +44,9 @@ export default function HomeView({
 
       {/* 3. Quick-Join Digital Membership Strip */}
       <QuickMembershipStrip lang={lang} onCompleteQuickJoin={onCompleteQuickJoin} />
+
+      {/* 3.1 Live Updates & Official Announcements (Synced with Party Team CRM) */}
+      <UpdatesAnnouncementsSection lang={lang} setActiveTab={setActiveTab} />
 
       {/* 4. Our Ideology & Core Pillars */}
       <IdeologyPillars lang={lang} setActiveTab={setActiveTab} />

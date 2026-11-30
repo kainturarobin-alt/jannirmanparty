@@ -108,18 +108,18 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#001848] via-[#002270] to-[#01331B] text-white flex flex-col justify-between relative overflow-hidden select-none print:overflow-visible print:min-h-0 print:h-auto print:bg-white print:select-text">
+    <div className="min-h-screen bg-gradient-to-br from-[#001848] via-[#002270] to-[#01331B] text-white flex flex-col justify-between relative overflow-hidden select-none print:overflow-visible print:min-h-0 print:h-auto print:bg-white print:select-text print:block print:p-0 print:m-0">
       
       {/* Background Glows and Tricolor Accents */}
-      <div className="absolute top-0 inset-x-0">
+      <div className="absolute top-0 inset-x-0 print:hidden">
         <TricolorStripe className="h-2" />
       </div>
 
-      <div className="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-[#FF671F]/15 blur-3xl pointer-events-none"></div>
-      <div className="absolute -bottom-40 -left-40 w-96 h-96 rounded-full bg-[#046A38]/20 blur-3xl pointer-events-none"></div>
+      <div className="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-[#FF671F]/15 blur-3xl pointer-events-none print:hidden"></div>
+      <div className="absolute -bottom-40 -left-40 w-96 h-96 rounded-full bg-[#046A38]/20 blur-3xl pointer-events-none print:hidden"></div>
 
       {/* Top Header */}
-      <header className="relative z-10 max-w-7xl mx-auto w-full px-6 py-6 flex items-center justify-between">
+      <header className="relative z-10 max-w-7xl mx-auto w-full px-6 py-6 flex items-center justify-between print:hidden">
         <div className="flex items-center space-x-3.5">
           {/* Party Flag Badge / Logo */}
           <div className="w-11 h-11 rounded-xl overflow-hidden shadow-xl border-2 border-white/80 flex flex-col blur-[6px] select-none">
@@ -150,7 +150,7 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
       </header>
 
       {/* Main Content Showcase */}
-      <main className="relative z-10 max-w-5xl mx-auto px-6 py-10 text-center space-y-8 flex-1 flex flex-col justify-center items-center">
+      <main className="relative z-10 max-w-5xl mx-auto px-6 py-10 text-center space-y-8 flex-1 flex flex-col justify-center items-center print:hidden">
         
         {/* Official Inauguration Announcement Pill */}
         <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/20 text-xs font-bold text-orange-300 shadow-inner">
@@ -375,7 +375,7 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
       </main>
 
       {/* Footer */}
-      <footer className="relative z-10 max-w-7xl mx-auto w-full px-6 py-4 flex flex-col md:flex-row justify-between items-center text-xs text-blue-200 gap-2 border-t border-white/10">
+      <footer className="relative z-10 max-w-7xl mx-auto w-full px-6 py-4 flex flex-col md:flex-row justify-between items-center text-xs text-blue-200 gap-2 border-t border-white/10 print:hidden">
         <div>
           मुख्यालय: <span className="blur-[6px] select-none inline-block">{partyInfo.headquarters.registered.hi}</span>
         </div>
@@ -385,7 +385,7 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
       </footer>
 
       {/* Bottom Tricolor Accent */}
-      <div className="relative z-10 w-full">
+      <div className="relative z-10 w-full print:hidden">
         <TricolorStripe className="h-2" />
       </div>
 
@@ -429,94 +429,94 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
             </div>
 
             {/* Letter Body Content */}
-            <div className="p-6 sm:p-10 space-y-6 max-h-[78vh] overflow-y-auto leading-relaxed text-sm sm:text-base text-slate-800 print:max-h-none print:h-auto print:overflow-visible print:p-0">
+            <div className="p-6 sm:p-10 space-y-6 max-h-[78vh] overflow-y-auto leading-relaxed text-sm sm:text-base text-slate-800 print:max-h-none print:h-auto print:overflow-visible print:p-0 print:space-y-2 print:text-[11px] print:leading-[1.4] text-slate-900">
               
               {/* Letterhead Header */}
-              <div className="border-b-2 border-amber-800/20 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-2 text-xs text-amber-950/80">
+              <div className="border-b-2 border-amber-800/20 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-2 text-xs text-amber-950/80 print:pb-1.5 print:mb-1">
                 <div>
-                  <p className="font-bold text-base text-amber-950">रोबिन सिंह कैन्तुरा</p>
-                  <p className="text-amber-900 font-semibold">टिहरी गढ़वाल, उत्तराखंड</p>
+                  <p className="font-bold text-base text-amber-950 print:text-sm">रोबिन सिंह कैन्तुरा</p>
+                  <p className="text-amber-900 font-semibold print:text-[11px]">टिहरी गढ़वाल, उत्तराखंड</p>
                 </div>
                 <div className="text-left sm:text-right">
-                  <p className="font-semibold">दिनांक: 27.11.2026</p>
-                  <p className="text-emerald-800 font-bold">आधिकारिक डोमेन सुरक्षा पहल</p>
+                  <p className="font-semibold print:text-[11px]">दिनांक: 27.11.2026</p>
+                  <p className="text-emerald-800 font-bold print:text-[11px]">आधिकारिक डोमेन सुरक्षा पहल</p>
                 </div>
               </div>
 
               {/* Subject */}
-              <div className="bg-amber-100/70 border-l-4 border-amber-600 p-3.5 rounded-r-xl text-xs sm:text-sm font-bold text-amber-950">
+              <div className="bg-amber-100/70 border-l-4 border-amber-600 p-3.5 rounded-r-xl text-xs sm:text-sm font-bold text-amber-950 print:p-2 print:text-[11px] print:my-1">
                 विषय: माननीय राष्ट्रीय अध्यक्षा जी एवं माननीय मुख्य संरक्षक (विधायक जी) के सादर संज्ञानार्थ — पार्टी के आधिकारिक डिजिटल डोमेन (.org एवं .in) तथा रणनीतिक सुरक्षा के संदर्भ में
               </div>
 
               {/* Salutation */}
-              <div className="space-y-1">
-                <p className="font-bold text-base text-slate-900">
+              <div className="space-y-1 print:space-y-0.5">
+                <p className="font-bold text-base text-slate-900 print:text-xs">
                   आदरणीय राष्ट्रीय अध्यक्षा जी एवं माननीय विधायक जी,
                 </p>
-                <p className="text-slate-700">सप्रेम नमस्कार।</p>
+                <p className="text-slate-700 print:text-[11px]">सप्रेम नमस्कार।</p>
               </div>
 
               {/* Paras */}
-              <p className="text-justify text-slate-800 leading-relaxed">
+              <p className="text-justify text-slate-800 leading-relaxed print:text-[11px] print:leading-[1.38]">
                 एक तकनीकी विशेषज्ञ एवं देवभूमि के विकास के प्रति समर्पित शुभचिंतक होने के नाते, मैंने यह महसूस किया कि आज के डिजिटल युग में किसी भी राजनीतिक दल के लिए उसका आधिकारिक वेब डोमेन ही उसकी सबसे मजबूत पहचान, विश्वसनीयता और बौद्धिक पूंजी होता है।
               </p>
 
-              <div className="bg-orange-50/80 border border-orange-200/80 p-4 rounded-2xl space-y-2">
-                <p className="font-bold text-orange-950 text-sm">
+              <div className="bg-orange-50/80 border border-orange-200/80 p-4 rounded-2xl space-y-2 print:p-2 print:space-y-1 print:rounded-lg">
+                <p className="font-bold text-orange-950 text-sm print:text-xs">
                   ⚠️ तकनीकी चूक एवं रणनीतिक विश्लेषण:
                 </p>
-                <p className="text-justify text-slate-800 leading-relaxed text-xs sm:text-sm">
+                <p className="text-justify text-slate-800 leading-relaxed text-xs sm:text-sm print:text-[10.5px] print:leading-[1.38]">
                   पार्टी के डिजिटल गठन के दौरान मैंने एक गंभीर रणनीतिक व तकनीकी चूक पर ध्यान दिया—पार्टी की वर्तमान तकनीकी टीम ने केवल <strong>.com</strong> डोमेन लिया, जो कि मूलतः व्यापारिक व व्यावसायिक कंपनियों (Commercial Entities) के लिए होता है। जबकि किसी भी राजनीतिक दल, जन-आंदोलन और संवैधानिक संगठन के लिए वैश्विक व राष्ट्रीय स्तर पर <strong>.org (Organization)</strong> और <strong>.in (India)</strong> ही सर्वाधिक प्रतिष्ठित, प्रामाणिक और अनिवार्य मानक माने जाते हैं।
                 </p>
               </div>
 
-              <div className="space-y-2.5">
-                <p className="font-bold text-slate-900 text-sm sm:text-base">
+              <div className="space-y-2.5 print:space-y-1">
+                <p className="font-bold text-slate-900 text-sm sm:text-base print:text-xs">
                   यदि समय रहते यह कदम न उठाया जाता, तो दल के समक्ष निम्नलिखित गंभीर खतरे थे:
                 </p>
-                <div className="space-y-2 text-xs sm:text-sm">
-                  <div className="flex items-start gap-2.5 bg-white/70 p-3 rounded-xl border border-amber-900/10">
+                <div className="space-y-2 text-xs sm:text-sm print:space-y-1 print:text-[10.5px]">
+                  <div className="flex items-start gap-2.5 bg-white/70 p-3 rounded-xl border border-amber-900/10 print:p-1.5 print:rounded-md">
                     <span className="font-black text-amber-700 shrink-0">१.</span>
                     <p><strong>प्रतिद्वंद्वियों व साइबर दलालों का खतरा:</strong> पार्टी द्वारा .org व .in खुला छोड़ देने से विपक्षी दलों या साइबर-माफियाओं द्वारा इन मुख्य डोमेन को खरीदकर फर्जी समानांतर वेबसाइट चलाने, भ्रामक प्रचार करने या भविष्य में भारी राशि की सौदेबाजी करने का खुला अवसर था।</p>
                   </div>
-                  <div className="flex items-start gap-2.5 bg-white/70 p-3 rounded-xl border border-amber-900/10">
+                  <div className="flex items-start gap-2.5 bg-white/70 p-3 rounded-xl border border-amber-900/10 print:p-1.5 print:rounded-md">
                     <span className="font-black text-amber-700 shrink-0">२.</span>
                     <p><strong>पार्टी की साख व प्रमाणिकता:</strong> मतदाता, चुनाव आयोग एवं राष्ट्रीय मीडिया किसी भी राजनीतिक दल को .org व .in पर ही सर्वाधिक आधिकारिक और विश्वसनीय मानते हैं।</p>
                   </div>
-                  <div className="flex items-start gap-2.5 bg-white/70 p-3 rounded-xl border border-amber-900/10">
+                  <div className="flex items-start gap-2.5 bg-white/70 p-3 rounded-xl border border-amber-900/10 print:p-1.5 print:rounded-md">
                     <span className="font-black text-amber-700 shrink-0">३.</span>
                     <p><strong>लाखों की आर्थिक व कानूनी क्षति की बचत:</strong> यदि यह डोमेन साइबर दलालों के हाथ लग जाता, तो बाद में इसे हासिल करने हेतु अत्यधिक समय, कानूनी प्रक्रिया और बड़ा आर्थिक नुकसान झेलना पड़ता।</p>
                   </div>
                 </div>
               </div>
 
-              <p className="text-justify text-slate-800 leading-relaxed">
+              <p className="text-justify text-slate-800 leading-relaxed print:text-[11px] print:leading-[1.38]">
                 इस तकनीकी जोखिम को भांपते हुए, मैंने त्वरित व्यक्तिगत पहल करके बिना किसी विलंब के पार्टी के दोनों मुख्य आधिकारिक डोमेन—वैश्विक स्तर पर <strong>jannirmanparty.org</strong> एवं राष्ट्रीय स्तर पर <strong>jannirmanparty.in</strong>—समय रहते सुरक्षित (Acquire) किए और इस पर विश्वस्तरीय, सुरक्षित एवं चुनाव-तैयार (Election-Ready) डिजिटल पोर्टल का निर्माण किया।
               </p>
 
               {/* Direct Benefits */}
-              <div className="bg-emerald-50/90 border border-emerald-200 p-4 rounded-2xl space-y-2">
-                <p className="font-bold text-emerald-950 text-sm">
+              <div className="bg-emerald-50/90 border border-emerald-200 p-4 rounded-2xl space-y-2 print:p-2 print:space-y-1 print:rounded-lg">
+                <p className="font-bold text-emerald-950 text-sm print:text-xs">
                   ✓ इस पहल से पार्टी एवं नेतृत्व को हुए प्रत्यक्ष लाभ:
                 </p>
-                <ul className="space-y-1.5 text-xs sm:text-sm text-slate-800 list-disc list-inside">
+                <ul className="space-y-1.5 text-xs sm:text-sm text-slate-800 list-disc list-inside print:space-y-0.5 print:text-[10.5px] print:leading-[1.35]">
                   <li><strong>डिजिटल संप्रभुता व ब्रांड सुरक्षा:</strong> पार्टी के दोनों प्रमुख डोमेन (.org एवं .in) सुरक्षित होने से मूल नाम किसी तीसरे पक्ष के हाथों जाने से बच गया और डिजिटल पहचान 100% सुरक्षित रही।</li>
                   <li><strong>फर्जीवाड़े पर पूर्ण विराम:</strong> किसी भी तीसरे पक्ष द्वारा पार्टी के नाम पर डिजिटल ठगी या समानांतर पोर्टल चलाने का रास्ता हमेशा के लिए बंद हो गया।</li>
                   <li><strong>लोकार्पण हेतु तैयार मंच:</strong> पार्टी को आधिकारिक लोकार्पण हेतु एक अत्याधुनिक, पारदर्शी और सशक्त डिजिटल इंफ्रास्ट्रक्चर प्राप्त हुआ।</li>
                 </ul>
               </div>
 
-              <p className="text-justify text-slate-800 leading-relaxed font-medium">
+              <p className="text-justify text-slate-800 leading-relaxed font-medium print:text-[11px] print:leading-[1.38]">
                 यह संपूर्ण डिजिटल परिसंपत्ति और पोर्टल माननीय विधायक जी एवं पार्टी नेतृत्व के मार्गदर्शन में समर्पित करने हेतु पूर्णतः तैयार है।
               </p>
 
               {/* Sign-off */}
-              <div className="pt-6 border-t border-amber-800/20 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
+              <div className="pt-6 border-t border-amber-800/20 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 print:pt-2 print:mt-1">
                 <div>
-                  <p className="text-xs text-slate-600">सादर एवं विनीत,</p>
-                  <p className="font-black text-lg text-slate-900 mt-1">रोबिन सिंह कैन्तुरा</p>
-                  <p className="text-xs text-slate-700 font-semibold">टिहरी गढ़वाल, उत्तराखंड</p>
-                  <div className="text-xs text-slate-700 space-y-0.5 mt-1">
+                  <p className="text-xs text-slate-600 print:text-[10px]">सादर एवं विनीत,</p>
+                  <p className="font-black text-lg text-slate-900 mt-1 print:text-sm print:mt-0">रोबिन सिंह कैन्तुरा</p>
+                  <p className="text-xs text-slate-700 font-semibold print:text-[10px]">टिहरी गढ़वाल, उत्तराखंड</p>
+                  <div className="text-xs text-slate-700 space-y-0.5 mt-1 print:text-[10px] print:mt-0.5 flex print:flex-row print:gap-4">
                     <p>📞 <a href="tel:+919997094002" className="text-orange-700 font-bold hover:underline">+91 9997094002</a></p>
                     <p>✉️ <a href="mailto:kainturarobin@gmail.com" className="text-blue-700 font-bold hover:underline">kainturarobin@gmail.com</a></p>
                   </div>
@@ -548,7 +548,7 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
 
       {/* Envelope Password Modal */}
       {showEnvelopePassModal && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 print:hidden">
           <div className="bg-slate-900 border-2 border-amber-400/70 max-w-md w-full rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5 text-white animate-fadeIn text-left">
             
             <div className="flex justify-between items-start border-b border-gray-800 pb-3">
@@ -623,7 +623,7 @@ export default function InaugurationScreen({ onUnlockVIP, onPermanentInaugurate 
 
       {/* VIP Unlock Passcode Modal */}
       {showPinModal && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 print:hidden">
           <div className="bg-slate-900 border-2 border-orange-500/50 max-w-md w-full rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5 text-white animate-fadeIn">
             
             <div className="flex justify-between items-start border-b border-gray-800 pb-3">

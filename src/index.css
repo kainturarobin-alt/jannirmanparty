@@ -89,10 +89,10 @@
 @media print {
   @page {
     size: A4 portrait;
-    margin: 12mm 15mm 15mm 15mm;
+    margin: 8mm 12mm 6mm 12mm;
   }
 
-  header, footer, nav, button, .no-print {
+  header, footer, nav, button, .no-print, .print\:hidden, [class*="print:hidden"] {
     display: none !important;
   }
 
@@ -100,9 +100,10 @@
     margin: 0 !important;
     padding: 0 !important;
     background: white !important;
-    color: black !important;
+    color: #0f172a !important;
     height: auto !important;
     min-height: 0 !important;
+    width: 100% !important;
     overflow: visible !important;
   }
 
@@ -110,9 +111,9 @@
     visibility: hidden;
   }
 
-  /* Printable Letter Styles (Full Page Flow & Pagination) */
+  /* Printable Letter Styles (Fit Cleanly on Exactly 1 A4 Page) */
   #printable-letter, #printable-letter * {
-    visibility: visible;
+    visibility: visible !important;
   }
 
   #printable-letter {
@@ -128,6 +129,11 @@
     height: auto !important;
     max-height: none !important;
     overflow: visible !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+    font-size: 11px !important;
+    line-height: 1.38 !important;
+    color: #0f172a !important;
   }
 
   #printable-letter .overflow-y-auto,
@@ -138,11 +144,13 @@
     padding: 0 !important;
   }
 
-  #printable-letter p,
-  #printable-letter .space-y-2 > div,
+  #printable-letter p {
+    margin: 0 !important;
+    line-height: 1.36 !important;
+  }
+
   #printable-letter ul {
-    break-inside: avoid;
-    page-break-inside: avoid;
+    margin: 0 !important;
   }
 
   /* Printable Receipt Styles */
