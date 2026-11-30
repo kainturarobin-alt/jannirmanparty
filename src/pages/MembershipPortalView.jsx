@@ -97,7 +97,7 @@ export default function MembershipPortalView({ lang, prefillData }) {
 
   const handleWhatsAppShare = () => {
     const text = encodeURIComponent(
-      `मैंने जन निर्माण पार्टी (JNP) उत्तराखंड की डिजिटल सदस्यता ग्रहण कर ली है! मेरा सदस्य ID: ${generatedCard?.memberId} है। आप भी जुड़ें: https://jannirmanparty.com`
+      `मैंने जन निर्माण पार्टी (JNP) उत्तराखंड की डिजिटल सदस्यता ग्रहण कर ली है! मेरा सदस्य ID: ${generatedCard?.memberId} है। आप भी जुड़ें: https://jannirmanparty.org`
     );
     window.open(`https://wa.me/?text=${text}`, '_blank');
   };

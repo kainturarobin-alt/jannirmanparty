@@ -1,5 +1,5 @@
 // Complete Official Data Repository for Jan Nirman Party (जन निर्माण पार्टी)
-// Migrated from jannirmanparty.com & ECI official filings
+// Official domain: jannirmanparty.org & ECI official filings
 
 export const partyInfo = {
   name: {
@@ -34,9 +34,9 @@ export const partyInfo = {
     helpline: "+91 74550 55555",
     tollFree: "1800 123 5677",
     whatsapp: "+91 74550 55555",
-    email: "contact@jannirmanparty.com",
-    mediaEmail: "media@jannirmanparty.com",
-    grievanceEmail: "samvad@jannirmanparty.com"
+    email: "contact@jannirmanparty.org",
+    mediaEmail: "media@jannirmanparty.org",
+    grievanceEmail: "samvad@jannirmanparty.org"
   },
   socialLinks: {
     facebook: "https://facebook.com/jannirmanpartyofficial",

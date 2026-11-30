@@ -114,7 +114,7 @@ export default function CampaignToolkitView({ lang }) {
 
       ctx.fillStyle = '#FFFFFF';
       ctx.font = 'bold 16px sans-serif';
-      ctx.fillText('वेबसाइट: jannirmanparty.com | हेल्पलाइन: +91 74550 55555', width / 2, height - 30);
+      ctx.fillText('वेबसाइट: jannirmanparty.org | हेल्पलाइन: +91 74550 55555', width / 2, height - 30);
     };
   };
 
@@ -145,7 +145,7 @@ export default function CampaignToolkitView({ lang }) {
 
   const handleShareWhatsApp = () => {
     const text = encodeURIComponent(
-      `मैंने जन निर्माण पार्टी का आधिकारिक समर्थक पोस्टर बनाया है! आप भी अपना पोस्टर बनाएं: https://jannirmanparty.com`
+      `मैंने जन निर्माण पार्टी का आधिकारिक समर्थक पोस्टर बनाया है! आप भी अपना पोस्टर बनाएं: https://jannirmanparty.org`
     );
     window.open(`https://wa.me/?text=${text}`, '_blank');
   };

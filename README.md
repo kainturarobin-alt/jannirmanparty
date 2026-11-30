@@ -31,7 +31,7 @@ The entire portal strictly adheres to Jan Nirman Party’s tricolor flag visual 
 * **Multimedia Gallery & Social Media Wall**: Curated feed of ground rally photos and video reels.
 
 ### C. About the Party (पार्टी के बारे में)
-* **History & Genesis**: 100% verified data migrated from `jannirmanparty.com` and official ECI notifications.
+* **History & Genesis**: 100% verified data migrated from `jannirmanparty.org` and official ECI notifications.
 * **Flag & Symbol Guide**: Comprehensive visual guide to the Ambedkar Blue, Saffron, and Emerald Green tricolor philosophy and torch emblem with downloadable vector SVG.
 * **Constitution & Ideology**: Interactive chapter breakdown and downloadable Party Constitution PDF.
 
